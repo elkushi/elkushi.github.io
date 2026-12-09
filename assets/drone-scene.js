@@ -1,1 +1,60 @@
-self.DroneScene={create:function(e,t,n){const o=new e.WebGLRenderer({canvas:n.canvas,antialias:!n.lite,alpha:!0,powerPreference:n.lite?"low-power":"default"});o.setPixelRatio(Math.min(n.dpr,n.lite?1.5:2)),o.setSize(n.size,n.size,!1),o.outputEncoding=e.sRGBEncoding,o.toneMapping=e.ACESFilmicToneMapping,o.toneMappingExposure=1.1;const i=new e.Scene;i.add(new e.HemisphereLight(16777215,10134443,.85));const r=new e.DirectionalLight(16777215,1.6);r.position.set(4,8,5),i.add(r);const a=new e.DirectionalLight(14674175,.9);a.position.set(-6,3,-5),i.add(a);const s=t.build(e,{textureUrl:n.textureUrl,segments:n.lite?12:24}),p=new e.Group;p.rotation.order="YXZ",p.add(s.group),i.add(p);const c=s.props.map(e=>e.rot.rotation.y),d=(new e.Box3).setFromObject(s.group),l=d.getBoundingSphere(new e.Sphere),u=new e.PerspectiveCamera(30,1,.1,100),m=l.radius/Math.sin(u.fov*Math.PI/180/2)*1.12;u.position.copy(l.center).addScaledVector(new e.Vector3(.62,.62,.8).normalize(),m),u.lookAt(l.center),u.updateMatrixWorld();let w=0;for(let t=0;t<8;t++){const o=new e.Vector3(1&t?d.max.x:d.min.x,2&t?d.max.y:d.min.y,4&t?d.max.z:d.min.z).project(u);w=Math.max(w,(.5*-o.y+.5)*n.size)}return{footPx:w,draw:function(e){p.rotation.set(e.rx,e.ry,e.rz),p.position.y=e.py,s.props.forEach((t,n)=>{t.rot.rotation.y=c[n]+t.dirSign*e.spin}),s.blink(e.dt),o.render(i,u)}}}};
+// The home page drone's little 3D scene: renderer, lights, model and camera.
+// drone-escort.js runs it in a worker (drone-worker.js) when the browser can
+// hand a canvas to one, and on the page when it can't. Either way the page
+// keeps the flight physics and calls draw() with the pose for each frame.
+//
+//   const s = DroneScene.create(THREE, DroneModel, { canvas, size, lite, dpr, textureUrl });
+//   s.footPx                          lowest drawn pixel of the drone, from the top
+//   s.draw({ rx, ry, rz, py, spin, dt })
+self.DroneScene = (function () {
+  function create(THREE, DroneModel, o) {
+    /* one small canvas that follows the drone, so the GPU only ever draws
+       size x size px, never the whole page */
+    const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: !o.lite, alpha: true, powerPreference: o.lite ? "low-power" : "default" });
+    renderer.setPixelRatio(Math.min(o.dpr, o.lite ? 1.5 : 2));
+    renderer.setSize(o.size, o.size, false);   // the page sets the CSS size; a worker's canvas has no style
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+
+    const scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa3ab, 0.85));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 8, 5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xdfe8ff, 0.9); rim.position.set(-6, 3, -5); scene.add(rim);
+
+    const drone = DroneModel.build(THREE, { textureUrl: o.textureUrl, segments: o.lite ? 12 : 24 });
+    const body = new THREE.Group();     // yaw, pitch and roll live here
+    body.rotation.order = "YXZ";
+    body.add(drone.group);
+    scene.add(body);
+    const spin0 = drone.props.map((pr) => pr.rot.rotation.y);
+
+    const bounds = new THREE.Box3().setFromObject(drone.group);
+    const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    const dist = (sphere.radius / Math.sin((camera.fov * Math.PI / 180) / 2)) * 1.12;
+    camera.position.copy(sphere.center).addScaledVector(new THREE.Vector3(0.62, 0.62, 0.8).normalize(), dist);
+    camera.lookAt(sphere.center);
+    camera.updateMatrixWorld();
+
+    // The page works in "foot" coordinates: the lowest pixel of the drone as
+    // drawn. From a three-quarter view that is a front leg, not the middle,
+    // so take the lowest projected corner of the bounding box.
+    let footPx = 0;
+    for (let i = 0; i < 8; i++) {
+      const c = new THREE.Vector3(i & 1 ? bounds.max.x : bounds.min.x,
+        i & 2 ? bounds.max.y : bounds.min.y, i & 4 ? bounds.max.z : bounds.min.z).project(camera);
+      footPx = Math.max(footPx, (-c.y * 0.5 + 0.5) * o.size);
+    }
+
+    function draw(s) {
+      body.rotation.set(s.rx, s.ry, s.rz);
+      body.position.y = s.py;
+      drone.props.forEach((pr, i) => { pr.rot.rotation.y = spin0[i] + pr.dirSign * s.spin; });
+      drone.blink(s.dt);
+      renderer.render(scene, camera);
+    }
+    return { footPx, draw };
+  }
+  return { create };
+})();

@@ -22,6 +22,10 @@ ORIGIN = "https://elkushi.github.io"
 
 EMAIL = "moustafa.elkoushy7@gmail.com"
 GITHUB = "https://github.com/elkushi"
+# Behance: design case studies (UX/UI boards). BEHANCE_SMS is the smstraffic.uz board;
+# it only works once Moustafa publishes that draft (project 259695093).
+BEHANCE = "https://www.behance.net/mostafaelkoushy"
+BEHANCE_SMS = "https://www.behance.net/gallery/259695093/smstrafficuz-B2B-Website-Redesign-UXUI-Case-Study"
 # The t.me username.
 TELEGRAM = "Elkushi99"
 TG_URL = f"https://t.me/{TELEGRAM}" if TELEGRAM else ""
@@ -194,7 +198,7 @@ ANALYTICS_V = version("assets/analytics.js")
 # scene and the worker), so one hash covers all four.
 DRONE_V = version("assets/drone-escort.js", "assets/drone-model.js", "assets/drone-scene.js", "assets/drone-worker.js")
 
-WORK = ["ritorica", "video-generator", "seo-audit", "talon", "research-workflow", "design-system", "whitepapers", "drone"]
+WORK = ["smstraffic-uz", "ritorica", "video-generator", "seo-audit", "talon", "research-workflow", "design-system", "whitepapers", "drone"]
 
 LOCALES = {
     "en": {
@@ -222,8 +226,14 @@ LOCALES = {
                                     "Three scores, a to-do list ranked by impact, and code to paste in. A real run: 25 pages in 57 seconds, scored 76 out of 100."),
             "work/talon.html": ("A monitor that tells you what broke on your website · Moustafa Elkoushy",
                                 "Eight read-only checks - redirects, robots.txt, sitemaps, pages, certificates, DNS, content and headers - in one Telegram message a day. Open source, 64 tests."),
+            "work/figma-bridge.html": ("An AI agent that builds in Figma without the connector's call limit · Moustafa Elkoushy",
+                                       "A command-line bridge that runs Figma Plugin API code in the open file. It built a 6,400 px home page and its components in two jobs, each under a minute. Open source."),
+            "work/phone-keys.html": ("A laptop that poses as a Bluetooth mouse so an AI agent can use an iPhone · Moustafa Elkoushy",
+                                     "Claude Code sees the iPhone over USB and taps and types over Bluetooth HID, for app settings no API reaches. Owner approves every change. Open source."),
             "work/research-workflow.html": ("A 61-page competitor report with a source behind every claim · Moustafa Elkoushy",
                                             "Nine research agents in parallel, about 190 sources, 400+ cited claims, and a validator that blocks the rest."),
+            "work/smstraffic-uz.html": ("smstraffic.uz: one B2B website for two very different buyers · Moustafa Elkoushy",
+                                        "UX/UI case study: research from 505 local CVs, two audience paths, 21 wireframes, 36 pages and a UI kit on the real design system."),
             "work/design-system.html": ("One brand system, replacing three blues and four button shapes · Moustafa Elkoushy",
                                         "The brand and UI system behind Ritorica's website, decks, emails, events and print work."),
             "work/whitepapers.html": ("Four industry guides, 87 pages, written, designed and published · Moustafa Elkoushy",
@@ -279,8 +289,14 @@ LOCALES = {
                                     "ثلاث درجات تقييم، وقائمة مهام مرتّبة حسب الأثر، وكود جاهز للّصق. في تشغيل حقيقي: 25 صفحة في 57 ثانية، بدرجة 76 من 100."),
             "work/talon.html": ("أداة مراقبة تخبرك بما تعطّل في موقعك · مصطفى القوشي",
                                 "ثماني فحوصات للقراءة فقط — التحويلات وrobots.txt وخريطة الموقع والصفحات والشهادات وDNS والمحتوى والترويسات — في رسالة واحدة على Telegram كل يوم. مفتوحة المصدر، و64 اختبارًا."),
+            "work/figma-bridge.html": ("وكيل ذكاء اصطناعي يبني في Figma دون حدّ استدعاءات الموصّل · مصطفى القوشي",
+                                       "جسر من سطر الأوامر يشغّل كود Figma Plugin API في الملف المفتوح. بنى صفحة رئيسية بارتفاع 6400 بكسل ومكوّناتها في مهمتين، كلٌّ منهما في أقل من دقيقة. مفتوح المصدر."),
+            "work/phone-keys.html": ("حاسوب يتظاهر بأنه فأرة Bluetooth ليستخدم وكيل ذكاء اصطناعي هاتف iPhone · مصطفى القوشي",
+                                     "يرى Claude Code شاشة iPhone عبر USB ويضغط ويكتب عبر Bluetooth HID، لإعدادات التطبيقات التي لا تصل إليها أي واجهة برمجية. يوافق المالك على كل تغيير. مفتوح المصدر."),
             "work/research-workflow.html": ("تقرير عن المنافسين من 61 صفحة، لكل ادعاء فيه مصدر · مصطفى القوشي",
                                             "تسعة وكلاء بحث بالتوازي، ونحو 190 مصدرًا، وأكثر من 400 ادعاء موثّق، ومدقّق يوقف كل ما عدا ذلك."),
+            "work/smstraffic-uz.html": ("smstraffic.uz: موقع B2B واحد لنوعين مختلفين من المشترين · مصطفى القوشي",
+                                        "دراسة حالة UX/UI: بحث من 505 سيرة ذاتية، ومساران للجمهورين، و21 إطارًا سلكيًا، و36 صفحة، ومجموعة مكوّنات على نظام التصميم الحقيقي."),
             "work/design-system.html": ("نظام هوية واحد يحلّ محلّ ثلاث درجات من الأزرق وأربعة أشكال للأزرار · مصطفى القوشي",
                                         "نظام الهوية والواجهة الذي بُني عليه موقع Ritorica وعروضها التقديمية ورسائل بريدها الإلكتروني وفعالياتها ومطبوعاتها."),
             "work/whitepapers.html": ("أربعة أدلة متخصصة في 87 صفحة، كتابةً وتصميمًا ونشرًا · مصطفى القوشي",
@@ -335,8 +351,14 @@ LOCALES = {
                                     "Три оценки, список задач по степени влияния и готовый код для вставки. Реальный запуск: 25 страниц за 57 секунд, оценка 76 из 100."),
             "work/talon.html": ("Монитор, который сообщает, что сломалось на сайте · Мустафа Элькуши",
                                 "Восемь проверок только на чтение — редиректы, robots.txt, карта сайта, страницы, сертификаты, DNS, контент и заголовки — одним сообщением в Telegram в день. Открытый код, 64 теста."),
+            "work/figma-bridge.html": ("ИИ-агент работает в Figma без лимита вызовов коннектора · Мустафа Элькуши",
+                                       "Мост из командной строки, который выполняет код Figma Plugin API в открытом файле. Главная страница на 6 400 px и её компоненты собраны за два задания, каждое меньше минуты. Открытый код."),
+            "work/phone-keys.html": ("Ноутбук притворяется Bluetooth-мышью, чтобы ИИ-агент управлял iPhone · Мустафа Элькуши",
+                                     "Claude Code видит экран iPhone по USB и нажимает и печатает через Bluetooth HID — для настроек приложений, до которых не достаёт API. Каждое изменение подтверждает владелец. Открытый код."),
             "work/research-workflow.html": ("Отчёт о конкурентах на 61 страницу с источником за каждым утверждением · Мустафа Элькуши",
                                             "Девять исследовательских агентов параллельно, около 190 источников, больше 400 утверждений со ссылками на источники и валидатор, который отсекает всё остальное."),
+            "work/smstraffic-uz.html": ("smstraffic.uz: один B2B-сайт для двух разных покупателей · Мустафа Элькуши",
+                                        "UX/UI-кейс: исследование по 505 резюме, два пути для двух аудиторий, 21 вайрфрейм, 36 страниц и UI-кит на настоящей дизайн-системе."),
             "work/design-system.html": ("Одна бренд-система вместо трёх оттенков синего и четырёх форм кнопок · Мустафа Элькуши",
                                         "Бренд- и UI-система, на которой построены сайт, презентации, письма, мероприятия и печатные материалы Ritorica."),
             "work/whitepapers.html": ("Четыре отраслевых руководства на 87 страниц: текст, дизайн и публикация · Мустафа Элькуши",
@@ -365,6 +387,8 @@ LOCALES = {
                                                       "Срочное обновление для всех PHP-сайтов, атакованный плагин WordPress и бэкдор, который восстанавливает себя: что сделать на этой неделе и когда стоит переехать на Django CMS."),
             "blog/dental-clinic-website-cost-moscow.html": ("Сколько стоит сайт для стоматологии в Москве в 2026 году · Мустафа Элькуши",
                                                             "Цены на сайт клиники, онлайн-запись, бота с напоминаниями и поддержку: открытые прайсы студий, агентств и фрилансеров на ноябрь 2026, со ссылкой на каждый источник."),
+            "work/rag-aviation.html": ("Поиск по авиационным правилам, который называет точный пункт · Мустафа Элькуши",
+                                       "Исследовательский прототип: разбиение ФАП по пунктам вместо фрагментов фиксированной длины. Верный пункт на первом месте в 61 % ответов против 32 %, 57 вопросов, p = 0,0002."),
             "blog/clinic-site-mobile-booking.html": ("Почему пациенты не записываются с сайта клиники с телефона · Мустафа Элькуши",
                                                      "Я прошёл запись с телефона на сайтах 45 частных клиник: где путь обрывается, шесть самых частых причин с цифрами и проверка за 10 минут."),
         },
@@ -381,6 +405,10 @@ PAGE_PATHS = (["index.html", "work/index.html"] + [f"work/{w}.html" for w in WOR
               # Arabic since 2026-11-07. Pages without a fragment in a language
               # are skipped for that language.
               + ["clinics/index.html"])
+
+# Pages that are built but kept out of search and the sitemap until Moustafa
+# decides to list them.
+NOINDEX = {"work/rag-aviation.html"}
 
 EXTERNAL = re.compile(r'<a href="(https?://[^"]+)"(?![^>]*target=)')
 
@@ -500,6 +528,7 @@ def page(code: str, page_path: str, body: str) -> str:
     call = (f'<a class="btn btn-secondary btn-lg" href="tel:{PHONE}">Позвонить: {PHONE_SHOWN}</a>'
             if PHONE and PHONE_SHOWN else "")
     body = body.replace("@@CALL@@", call)
+    body = body.replace("@@BEHANCE_SMS@@", BEHANCE_SMS).replace("@@BEHANCE@@", BEHANCE)
     body = body.replace("@@TG@@", TG_URL).replace("@@WA@@", WA_URL).replace("@@WA_SHOWN@@", WA_SHOWN)
     body = external_new_tab(body)
     body = responsive_images(body)
@@ -538,7 +567,7 @@ def page(code: str, page_path: str, body: str) -> str:
                  "address": {"@type": "PostalAddress", "addressLocality": "Moscow", "addressCountry": "RU"},
                  "knowsLanguage": ["ar", "en", "ru"],
                  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Moscow Aviation Institute"},
-                 "sameAs": [GITHUB, TG_URL]},
+                 "sameAs": [GITHUB, BEHANCE, TG_URL]},
                 {"@type": "WebSite", "@id": f"{ORIGIN}/#website", "url": f"{ORIGIN}/",
                  "name": "Moustafa Elkoushy", "inLanguage": ["en", "ar", "ru"], "publisher": me},
             ],
@@ -604,7 +633,7 @@ def page(code: str, page_path: str, body: str) -> str:
     # x-default is the English page; a page with no English version (the
     # Russian-only clinics page) points it at the first language it has.
     alts += f'\n<link rel="alternate" hreflang="x-default" href="{canonical(out_path(have[0] if have and "en" not in have else "en", page_path))}">'
-    if page_path == "404.html":
+    if page_path == "404.html" or page_path in NOINDEX:
         alts = '<meta name="robots" content="noindex">'
 
     # Language switcher: the same page in the other languages, or that
@@ -693,7 +722,7 @@ def page(code: str, page_path: str, body: str) -> str:
 </main>
 <footer>
   <div class="wrap">
-    <span>Moustafa Elkoushy · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a>{tg_foot}</span>
+    <span>Moustafa Elkoushy · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="{BEHANCE}" target="_blank" rel="noopener noreferrer">Behance</a>{tg_foot}</span>
   </div>
 </footer>
 <a class="to-top" href="#" aria-label="{TOP_LABEL[code]}" title="{TOP_LABEL[code]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
@@ -734,7 +763,7 @@ if __name__ == "__main__":
     urls = []
     for code in LOCALES:
         for page_path in PAGE_PATHS:
-            if not fragment(code, page_path).exists():
+            if not fragment(code, page_path).exists() or page_path in NOINDEX:
                 continue
             have = [c for c in LOCALES if fragment(c, page_path).exists()]
             alts = "".join(
