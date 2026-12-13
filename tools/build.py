@@ -208,14 +208,14 @@ LOCALES = {
         "service_audience": "Private dental and medical clinics",
         "service_items": ["Phone-first clinic website", "Online booking", "Telegram and MAX bot with appointment reminders",
                           "Review collection on Yandex Maps and 2GIS", "Analytics", "Design and print"],
-        "nav": ["Work", "Services", "Skills", "Security", "Experience", "Blog", "Contact"],
+        "nav": ["Work", "Experience", "Skills", "Security", "Services", "Blog", "Contact"],
         "tg": "Telegram", "arrow": "&#8599;",
         "theme": "Switch between light and dark theme", "theme_short": "Light / dark theme",
         "lang_label": "Language", "main_nav": "Main", "menu": "Menu",
         "font_preload": ["Outfit.woff2"],
         "titles": {
-            "index.html": ("Moustafa Elkoushy · AI Product Engineer",
-                           "AI product engineer in Moscow. I build AI automation, websites and online booking for businesses and clinics, and AI that checks its own work."),
+            "index.html": ("Moustafa Elkoushy · AI Marketing Engineer",
+                           "The technical person in a B2B marketing team, in Moscow: market and buyer research, SEO and AI search, and the websites, AI tools and automation, built myself."),
             "work/index.html": ("All work · Moustafa Elkoushy",
                                 "Every project, grouped: AI products, web development, design and security."),
             "work/ritorica.html": ("ritorica.com: rebuilt alone, and still running · Moustafa Elkoushy",
@@ -271,14 +271,14 @@ LOCALES = {
         "service_audience": "عيادات الأسنان والعيادات الطبية الخاصة",
         "service_items": ["موقع عيادة مصمَّم للهاتف", "حجز إلكتروني", "روبوت محادثة مع تذكير بالمواعيد",
                           "جمع التقييمات", "التحليلات", "التصميم والمطبوعات"],
-        "nav": ["الأعمال", "الخدمات", "المهارات", "الأمان", "الخبرة", "المدونة", "تواصل"],
+        "nav": ["الأعمال", "الخبرة", "المهارات", "الأمان", "الخدمات", "المدونة", "تواصل"],
         "tg": "Telegram", "arrow": "&#8598;",
         "theme": "التبديل بين الوضع الفاتح والداكن", "theme_short": "الوضع الفاتح / الداكن",
         "lang_label": "اللغة", "main_nav": "القائمة الرئيسية", "menu": "القائمة",
         "font_preload": ["Cairo-arabic.woff2", "Cairo-latin.woff2"],
         "titles": {
-            "index.html": ("مصطفى القوشي · مهندس منتجات ذكاء اصطناعي",
-                           "مهندس منتجات ذكاء اصطناعي في موسكو. أبني أتمتة بالذكاء الاصطناعي ومواقع وحجزًا إلكترونيًا للشركات والعيادات، مع ذكاء اصطناعي يتحقق من عمله بنفسه."),
+            "index.html": ("مصطفى القوشي · مهندس تسويق بالذكاء الاصطناعي",
+                           "المختص التقني في فريق تسويق B2B في موسكو: أبحاث السوق والمشتري، والظهور في Google وبحث الذكاء الاصطناعي، والمواقع وأدوات الذكاء الاصطناعي والأتمتة التي أبنيها بنفسي."),
             "work/index.html": ("كل الأعمال · مصطفى القوشي",
                                 "كل المشاريع مصنّفة حسب المجال: منتجات ذكاء اصطناعي، وتطوير الويب، والتصميم، والأمان."),
             "work/ritorica.html": ("ritorica.com: أعدت بناءه بمفردي، وما زلت أديره · مصطفى القوشي",
@@ -333,14 +333,14 @@ LOCALES = {
         "service_items": ["Сайт для стоматологии и клиники под телефон", "Онлайн-запись пациентов",
                           "Бот в Telegram и MAX с напоминаниями о приёме", "Сбор отзывов на Яндекс Картах и 2ГИС",
                           "Яндекс Метрика и аналитика", "Дизайн и полиграфия для клиники"],
-        "nav": ["Работы", "Услуги", "Навыки", "Безопасность", "Опыт", "Блог", "Контакты"],
+        "nav": ["Работы", "Опыт", "Навыки", "Безопасность", "Услуги", "Блог", "Контакты"],
         "tg": "Telegram", "arrow": "&#8599;",
         "theme": "Переключить светлую и тёмную тему", "theme_short": "Светлая / тёмная тема",
         "lang_label": "Язык", "main_nav": "Главное меню", "menu": "Меню",
         "font_preload": ["Manrope-cyrillic.woff2", "Manrope-latin.woff2"],
         "titles": {
-            "index.html": ("Мустафа Элькуши · AI Product Engineer",
-                           "AI Product Engineer в Москве. Делаю ИИ-автоматизацию, сайты и онлайн-запись для бизнеса и частных клиник. ИИ в моих продуктах сам проверяет свою работу."),
+            "index.html": ("Мустафа Элькуши · технический маркетолог, AI Marketing Engineer",
+                           "Технический специалист в B2B-маркетинге, Москва: исследования рынка и покупателя, SEO и ИИ-поиск, сайты, ИИ-инструменты и автоматизация, которые делаю сам. Сайты и онлайн-запись для частных клиник."),
             "work/index.html": ("Все работы · Мустафа Элькуши",
                                 "Все проекты по группам: ИИ-продукты, веб-разработка, дизайн и безопасность."),
             "work/ritorica.html": ("ritorica.com: пересобрал в одиночку и до сих пор веду · Мустафа Элькуши",
@@ -562,7 +562,7 @@ def page(code: str, page_path: str, body: str) -> str:
             "@graph": [
                 {"@type": "Person", "@id": f"{ORIGIN}/#person",
                  "name": "Moustafa Elkoushy", "alternateName": ["Мустафа Элькуши", "مصطفى القوشي"],
-                 "jobTitle": "AI Product Engineer",
+                 "jobTitle": "AI Marketing Engineer",
                  "url": f"{ORIGIN}/", "image": f"{ORIGIN}/assets/og.jpg", "email": f"mailto:{EMAIL}",
                  "address": {"@type": "PostalAddress", "addressLocality": "Moscow", "addressCountry": "RU"},
                  "knowsLanguage": ["ar", "en", "ru"],
@@ -662,7 +662,7 @@ def page(code: str, page_path: str, body: str) -> str:
         f'<a href="{up}{out_path(code, "blog/index.html")}"{on_blog}>{label}</a>' if anchor == "blog" else
         f'<a href="{up}{out_path(code, "work/index.html")}"{on_work}>{label}</a>' if anchor == "work" else
         f'<a href="{home}#{anchor}">{label}</a>'
-        for anchor, label in zip(["work", "services", "skills", "security", "about", "blog", "contact"], loc["nav"]))
+        for anchor, label in zip(["work", "about", "skills", "security", "services", "blog", "contact"], loc["nav"]))
 
     og_type = "article" if page_path.startswith("blog/") and not page_path.endswith("index.html") else "website"
     og_locale = {"en": "en_US", "ar": "ar_AR", "ru": "ru_RU"}.get(code, "en_US")

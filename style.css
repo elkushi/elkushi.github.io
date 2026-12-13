@@ -956,3 +956,11 @@ article pre code { background: none; border: 0; padding: 0; font: 13.5px/1.65 va
 .demo-cta strong { color: var(--ink); }
 .swipe-hint { display: none; margin: var(--space-6) 0 calc(-1 * var(--space-4)); font-size: 14px; color: var(--accent-violet-text); }
 @media (max-width: 560px) { .swipe-hint { display: block; } }
+
+/* Business · Marketing · IT proof blocks under the hero (2026-12-13) */
+.pillars { display: grid; grid-template-columns: 1fr; gap: var(--space-4); padding-block: var(--space-8) var(--space-4); }
+.pillar { padding: var(--space-5); background: var(--surface-200); border: 1px solid var(--line); border-radius: var(--radius-lg); min-width: 0; }
+.pillar .label { color: var(--accent-violet-text); }
+.pillar h3 { font-size: 19px; margin: var(--space-2) 0 var(--space-2); }
+.pillar p { margin: 0; color: var(--ink-muted); font-size: 15px; line-height: 1.55; }
+@media (min-width: 860px) { .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
