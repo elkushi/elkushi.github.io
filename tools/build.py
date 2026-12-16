@@ -404,7 +404,10 @@ PAGE_PATHS = (["index.html", "work/index.html"] + [f"work/{w}.html" for w in WOR
               # The clinics offer: Russian first (Moscow clinics), English and
               # Arabic since 2026-11-07. Pages without a fragment in a language
               # are skipped for that language.
-              + ["clinics/index.html"])
+              + ["clinics/index.html"]
+              # The RAG research page (Russian only, 2026-12-02): linked from the
+              # PhD documents and the CVs, not from the home page or the work list.
+              + ["work/rag-aviation.html"])
 
 # Pages that are built but kept out of search and the sitemap until Moustafa
 # decides to list them.
