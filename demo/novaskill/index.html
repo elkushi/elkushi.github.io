@@ -8,14 +8,14 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f9; --surf:#fff; --line:#e3e7ee; --track:#edf0f5; --ink:#0f172a; --sec:#475569; --mut:#64748b;
-  --warm:#1b64be; --warm-soft:#a9c4ea; --hot:#e8590c; --hot-text:#c2410c; --hot-soft:#f6be9e; --hot-bg:#fdf1ea;
-  --good:#15803d; --bad:#b42318; --navy:#0f2547; --navy-sec:#b8c4d6;
-  --sans:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --bg:#161616; --surf:#1b1b1b; --surf2:#232323; --line:rgba(255,255,255,.10); --track:#2a2a2a; --ink:#fff; --sec:#b3b3b3; --mut:#8f8f8f;
+  --warm:#326afd; --warm-text:#7fa3ff; --warm-soft:#2b3e6e; --hot:#ff5f3a; --hot-text:#ff8a6b; --hot-soft:#6a3326; --hot-bg:rgba(255,95,58,.12);
+  --good:#3ccf74; --bad:#ff6b5b; --navy:#fff; --navy-sec:#b3b3b3;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --ease:cubic-bezier(.25,1,.5,1);
 }
 *{box-sizing:border-box}
@@ -190,6 +190,52 @@ dialog > p{color:var(--sec);font-size:15px;margin:16px 0 18px}
 .steps div{display:grid;grid-template-columns:84px 1fr;gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
 .steps b{font:500 13px var(--mono);color:var(--hot-text)}
 
+
+/* LENIVINS.AI style: dark surfaces, Inter 600 tight headlines, blue pill buttons with an arrow circle,
+   orange number tags, outlined pill labels, faint grid. */
+body{font-feature-settings:"tnum" 1}
+.mono,.note,.legend,.states,.scale,.ticks,.rtime,.kv small,.kpi small,.trow small,.dh,.ctx,footer,.decision .cap,.top .mono{letter-spacing:0}
+h1,h2,h3{font-weight:600}
+h2{letter-spacing:-.03em}
+.card{border-radius:15px;border-color:var(--line)}
+.lbl{display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:100px;padding:4px 12px;font:400 13px var(--sans);color:#fff;margin-bottom:14px}
+.top{border-bottom-color:var(--line)}
+.hero{background-color:var(--surf);border:1px solid var(--line);border-radius:15px;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px}
+.hero h1{font-weight:600;letter-spacing:-.04em;line-height:1.04;font-size:clamp(34px,5vw,62px)}
+.hero h1 em{font-style:normal;color:var(--warm)}
+.tag{background:transparent;border:1px solid rgba(255,255,255,.7);border-radius:100px;font:400 13px var(--sans);padding:4px 12px}
+.btn{border-radius:100px;font-weight:600;font-size:15px}
+.btn.primary,.btn.light{background:var(--warm);color:#fff;display:inline-flex;align-items:center;gap:14px;padding:12px 12px 12px 24px}
+.btn.primary:hover,.btn.light:hover{background:#2456dc}
+.btn.primary::after,.btn.light::after{content:"";width:24px;height:24px;border-radius:50%;flex:none;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 7l5 5-5 5' fill='none' stroke='%23326afd' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.btn.outline{color:#fff;border-color:rgba(255,255,255,.7)} .btn.outline:hover{background:rgba(255,255,255,.08)}
+.decision{background:var(--surf2);color:var(--ink);border:1px solid var(--line);border-radius:15px}
+.nums b{font-weight:600;letter-spacing:-.04em}
+.seats i{background:transparent;border-color:rgba(255,255,255,.22)}
+.seats i.on{background:#fff;border-color:#fff}
+.goal{border-top-color:var(--line)}
+.seg{border-radius:100px;background:var(--track)}
+.seg button{border-radius:100px;color:var(--sec)}
+.seg button[aria-pressed="true"]{background:#fff;color:#111;font-weight:600;box-shadow:none}
+.kv b,.kpi b,.big b,.ctl-h output{font-weight:600;letter-spacing:-.03em}
+.blk{border-radius:10px}
+.blk.contacts{background:var(--warm)} .blk.warm{background:#fff;color:#111;font:600 13px var(--sans)}
+.rtrack{border-radius:10px}
+.rtime{color:var(--warm-text)}
+input[type=range]::-webkit-slider-thumb{background:var(--surf)}
+input[type=range]::-moz-range-thumb{background:var(--surf)}
+.res{background:var(--surf2);border-radius:12px}
+.st-bad{color:var(--bad);background:rgba(255,107,91,.14)} .st-ok{color:var(--good);background:rgba(60,207,116,.14)} .st-res{color:var(--warm-text);background:rgba(50,106,253,.18)}
+.trow.tot{background:var(--surf2);border-radius:12px}
+.trow.tot b{color:#fff}
+.trow b,.list b,.frow b,.col .v,.goal b,.lrow b{font-weight:600}
+dialog{background:var(--surf);border:1px solid var(--line);border-radius:15px;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.ctx{background:var(--surf2);border-radius:100px;padding:5px 12px}
+.steps b{justify-self:start;align-self:start;background:var(--hot);color:#fff;font:600 12px var(--sans);border-radius:100px;padding:3px 10px}
+:focus-visible{outline-color:var(--warm-text)}
 @media (max-width:760px){.flow{grid-template-columns:1fr}}
 @media (max-width:1100px){
   .hero,.speed,.load,.staff{grid-template-columns:1fr;gap:32px}
@@ -234,7 +280,7 @@ dialog > p{color:var(--sec);font-size:15px;margin:16px 0 18px}
 <div class="hero">
   <div>
     <span class="tag">Решение</span>
-    <h1>Переходим на собственный отдел продаж</h1>
+    <h1>Переходим на <em>собственный отдел продаж</em></h1>
     <p>64 % заявок приходят с 18:30 до 22:30, а подрядчик отвечает через 8&nbsp;ч&nbsp;40&nbsp;мин. Своя смена 14:00–23:00 закрывает этот пик и отвечает на горячие заявки за 15 минут.</p>
     <div class="acts"><button class="btn light" type="button" data-open-rec>Показать рекомендацию</button><a href="#staff">Как считали ↓</a></div>
   </div>
@@ -251,7 +297,7 @@ dialog > p{color:var(--sec);font-size:15px;margin:16px 0 18px}
 
 <section aria-labelledby="h-flow">
   <div class="head">
-    <h2 id="h-flow">Поток вырос почти в 2 раза за 3 месяца</h2>
+    <div><span class="lbl">Поток</span><h2 id="h-flow">Поток вырос почти в 2 раза за 3 месяца</h2></div>
     <div class="seg" role="group" aria-label="Период">
       <button type="button" data-period="0">Июнь</button><button type="button" data-period="1">Июль</button><button type="button" data-period="2" aria-pressed="true">Август</button>
     </div>
@@ -264,7 +310,7 @@ dialog > p{color:var(--sec);font-size:15px;margin:16px 0 18px}
 </section>
 
 <section aria-labelledby="h-speed">
-  <div class="head"><div><h2 id="h-speed">Заявки приходят вечером, а отвечают на следующий день</h2><p class="sub">64 % контактов приходят с 18:30 до 22:30, 7 дней в неделю. Медиана первого касания у подрядчика 8&nbsp;ч&nbsp;40&nbsp;мин.</p></div></div>
+  <div class="head"><div><span class="lbl">Скорость ответа</span><h2 id="h-speed">Заявки приходят вечером, а отвечают на следующий день</h2><p class="sub">64 % контактов приходят с 18:30 до 22:30, 7 дней в неделю. Медиана первого касания у подрядчика 8&nbsp;ч&nbsp;40&nbsp;мин.</p></div></div>
   <div class="card speed">
     <div role="img" aria-label="64 % контактов приходят с 18:30 до 22:30; смена своего отдела с 14:00 до 23:00">
       <div class="rlab">Когда приходят контакты</div>
@@ -286,14 +332,14 @@ dialog > p{color:var(--sec);font-size:15px;margin:16px 0 18px}
 
 <section aria-labelledby="h-funnel">
   <div class="head">
-    <div><h2 id="h-funnel">Горячая заявка оплачивает в 6 раз чаще</h2><p class="sub">Из 100 горячих заявок полностью оплачивают 43, из 100 тёплых контактов 7.</p></div>
+    <div><span class="lbl">Воронка</span><h2 id="h-funnel">Горячая заявка оплачивает в 6 раз чаще</h2><p class="sub">Из 100 горячих заявок полностью оплачивают 43, из 100 тёплых контактов 7.</p></div>
     <div class="seg" role="group" aria-label="Воронка"><button type="button" data-funnel="hot" aria-pressed="true">Горячие заявки</button><button type="button" data-funnel="warm">Тёплые контакты</button></div>
   </div>
   <div class="card funnel"><div id="frows" class="funnel"></div><p class="note fnote" style="margin:0"><i id="fn-i"></i><span id="fn"></span></p></div>
 </section>
 
 <section aria-labelledby="h-load">
-  <div class="head"><div><h2 id="h-load">Сколько менеджеров нужно в смене</h2><p class="sub">Поток требует около 48 часов полезной работы в день, один менеджер даёт около 7 часов за смену. Подвигайте ползунок.</p></div></div>
+  <div class="head"><div><span class="lbl">Нагрузка</span><h2 id="h-load">Сколько менеджеров нужно в смене</h2><p class="sub">Поток требует около 48 часов полезной работы в день, один менеджер даёт около 7 часов за смену. Подвигайте ползунок.</p></div></div>
   <div class="card load">
     <div class="ctl">
       <div class="ctl-h"><label for="mgr">Менеджеров в смене</label><output id="mgr-v" for="mgr">7</output></div>
@@ -313,7 +359,7 @@ dialog > p{color:var(--sec);font-size:15px;margin:16px 0 18px}
 </section>
 
 <section id="staff" aria-labelledby="h-staff">
-  <div class="head"><div><h2 id="h-staff">Штат: 7 в смене, 12 в отделе</h2><p class="sub">Отдел работает без выходных. Расчёт по допущениям из данных задания.</p></div></div>
+  <div class="head"><div><span class="lbl">Штат</span><h2 id="h-staff">Штат: 7 в смене, 12 в отделе</h2><p class="sub">Отдел работает без выходных. Расчёт по допущениям из данных задания.</p></div></div>
   <div class="card staff">
     <div>
       <div class="trow"><div><span>Нужно в смене</span><small>48 ч ÷ 7 ч = 6,9</small></div><b>7</b></div>
